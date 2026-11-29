@@ -154,6 +154,25 @@ return {
             }
             optionsUI:addOption(scoreLine)
         end
+
+        -- play time
+        function formatTime(seconds)
+            local hours = math.floor(seconds / 3600)
+            local minutes = math.floor((seconds % 3600) / 60)
+            local secs = math.floor(seconds % 60)
+            
+            return string.format("%02d:%02d:%02d", hours, minutes, secs)
+        end
+        local keys={'playTimeOverall','playTimeInLevel'}
+        for index, key in ipairs(keys) do
+            UI.Text{
+                text='',updateText=function ()
+                    return Localize{'ui','PLAYER_DATA',"playTime",key,playtime=formatTime(G.save.playTimeTable[key])}
+                end,
+                fontSize=24,color={1,1,1,1},
+                x=100,y=450+30*index,parent=base
+            }
+        end
     end,
     enter=function(self)
         self:replaceBackgroundPatternIfNot(BackgroundPattern.MainMenuTesselation)

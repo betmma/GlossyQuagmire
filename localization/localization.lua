@@ -1631,6 +1631,16 @@ return {
             practice={
                 en_us = '{stage} Practice',
                 zh_cn = '{stage}练习'
+            },
+            playTime={
+                playTimeOverall = {
+                    en_us = 'Playtime Overall: {playtime}',
+                    zh_cn = '总游戏时间: {playtime}',
+                },
+                playTimeInLevel = {
+                    en_us = 'Playtime in Runs: {playtime}',
+                    zh_cn = '局内游戏时间: {playtime}',
+                },
             }
         },
 
