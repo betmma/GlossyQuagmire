@@ -80,7 +80,7 @@ return {
                                     return
                                 end
                                 SFX:play('select')
-                                if G.menuRunType==G.CONSTANTS.GAME_TYPES.STAGE_PRACTICE then
+                                if G.UIDEF.MAIN_MENU.any.runType==G.CONSTANTS.GAME_TYPES.STAGE_PRACTICE then
                                     G.runInfo.shotType=selectedShotType
                                     G.runInfo.playerType=G.CONSTANTS.SHOT_TYPE_TO_PLAYER[selectedShotType]
                                     G:switchState(G.STATES.PRACTICE)

@@ -4,7 +4,7 @@ local normalStageOrder={'stage1','stage2','stage3','stage4','stage5','stage6'}
 G={
     ---@class G.CONSTANTS
     ---@field DRAW fun(self, uiToDrawBatch?: STATE)
-    ---@field FOREGROUND_SHADERS {RECTANGLE: love.Shader, CIRCLE: love.Shader, TWO_CIRCLES: love.Shader, RING: love.Shader}
+    ---@field FOREGROUND_SHADERS {RECTANGLE: love.Shader, CIRCLE: love.Shader, TWO_CIRCLES: love.Shader, RING: love.Shader, HELICOID: love.Shader}
     ---@field USE_FOREGROUND_SHADER fun(key: string, args: table)
     ---@field DIFFICULTIES DIFFICULTY[]
     ---@field DIFFICULTIES_DATA table<DIFFICULTY, {value: string, shortForm: string, color: rgbaColor}>
@@ -45,6 +45,8 @@ G={
             TWO_CIRCLES=love.graphics.newShader('shaders/foreground/twoCircles.glsl'),
             -- centerXY: vec2, radius: number, innerRadius: number
             RING=love.graphics.newShader('shaders/foreground/ring.glsl'),
+            -- centerXY: vec2, radius: number, angle1: number, angle2: number
+            HELICOID=love.graphics.newShader('shaders/foreground/helicoid.glsl'),
         },
         USE_FOREGROUND_SHADER=function(key,args)
             G.foregroundShaderData={shader=G.CONSTANTS.FOREGROUND_SHADERS[key],args=args}
@@ -141,7 +143,7 @@ G={
         START_PIV=1000,
         ---@type table<StageKey, string>
         STAGE_TO_DEFAULT_GEOMETRY_NAME={
-            stage1='Hyperbolic',stage2='MovingHyperbolic',stage3='Euclidean',stage4='Euclidean',stage5='Cylinder',stage6='Spherical'
+            stage1='Hyperbolic',stage2='MovingHyperbolic',stage3='Euclidean',stage4='Euclidean',stage5='Cylinder',stage6='Spherical',stageEX='Helicoid'
         },
     },
 }
@@ -289,7 +291,6 @@ G={
         TRANSITION_FADE='TRANSITION_FADE', -- fade out/in certain ui object 
     },
     STATE=...,
-    menuRunType=G.CONSTANTS.GAME_TYPES.FULL_GAME,
     transitionData={ -- transitionData[STATE1][STATE2] is the transition data from STATE1 to STATE2. like, if transitionData[MAIN_MENU][CHOOSE_LEVELS].slideDirection='up', then when switching from MAIN_MENU to CHOOSE_LEVELS, the texts of both states will slide up.
         MAIN_MENU={
             CHOOSE_DIFFICULTY={

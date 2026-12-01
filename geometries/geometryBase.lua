@@ -155,6 +155,8 @@ local geometries={
     Spherical=love.filesystem.load("geometries/spherical.lua")(GeometryBase),
 ---@type Cylinder
     Cylinder=love.filesystem.load("geometries/cylinder.lua")(GeometryBase),
+---@type Helicoid
+    Helicoid=love.filesystem.load("geometries/helicoid.lua")(GeometryBase),
 }
 ---@type MovingHyperbolic
 geometries.MovingHyperbolic=love.filesystem.load("geometries/movingHyperbolic.lua")(geometries.Hyperbolic)

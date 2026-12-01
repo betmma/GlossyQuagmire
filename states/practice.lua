@@ -28,8 +28,9 @@ local modes={
     {onlyRunOneSegment=true,localizeKey='segment'},
     {onlyRunOneSegment=false,localizeKey='stage'},
 }
+local stageKeys=G.CONSTANTS.DIFFICULTIES_TO_STAGES[G.CONSTANTS.REGULAR_DIFFICULTIES[1]]
 local function enter()
-    local stageKey=G.CONSTANTS.STAGE_KEYS[stageSwitcher.currentOptionIndex]
+    local stageKey=stageKeys[stageSwitcher.currentOptionIndex]
     local segment=SegmentsData.byStage[stageKey][segmentSwitcher.currentOptionIndex]
     local mode=modes[modeSwitcher.currentOptionIndex].onlyRunOneSegment
     local segmentType=getSegmentType(stageKey,segment)
@@ -88,7 +89,7 @@ return {
                 [UI.EVENTS.SWITCHED]=segmentSwitcherRemake
             },
             optionConstructor=function (self, optionIndex)
-                local stageKey=G.CONSTANTS.STAGE_KEYS[optionIndex]
+                local stageKey=stageKeys[optionIndex]
                 if not stageKey or not SegmentsData.byStage[stageKey] then return nil end
                 local stageText=UI.Text{
                     text=Localize{'ui','SPELL_PRACTICE','stages',stageKey},
@@ -108,7 +109,7 @@ return {
                 return 0,optionHeight*0.8*index
             end,
             optionConstructor=function (self, optionIndex)
-                local stageKey=G.CONSTANTS.STAGE_KEYS[stageSwitcher.currentOptionIndex]
+                local stageKey=stageKeys[stageSwitcher.currentOptionIndex]
                 local segmentKey=SegmentsData.byStage[stageKey][optionIndex]
                 if not segmentKey then return nil end
                 local segmentType=getSegmentType(stageKey,segmentKey)
@@ -166,7 +167,14 @@ return {
         Asset.backgroundImage:set()
         BGM:play('title')
         base.frame=0
-        if stageSwitcher then -- reached state and shotType may have changed, so must remake
+        if stageKeys~=G.CONSTANTS.DIFFICULTIES_TO_STAGES[G.runInfo.difficulty] then
+            stageKeys=G.CONSTANTS.DIFFICULTIES_TO_STAGES[G.runInfo.difficulty]
+            if stageSwitcher then
+                stageSwitcher.currentOptionIndex=1
+                stageSwitcher:remakeOptions()
+            end
+        end
+        if stageSwitcher then -- reached state and shotType may have changed (from practice, starting from 1-1, reached 1-2, which isn't unlocked before), so must remake
             segmentSwitcherRemake()
         end
     end,

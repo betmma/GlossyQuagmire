@@ -11,7 +11,7 @@ local function strategy(circleStrategy, rectangleStrategy, ringStrategy)
     ringStrategy=ringStrategy or circleStrategy
     return function(self)
         local shader=G.foregroundShaderData.shader
-        if shader==G.CONSTANTS.FOREGROUND_SHADERS.CIRCLE or shader==G.CONSTANTS.FOREGROUND_SHADERS.TWO_CIRCLES then
+        if shader==G.CONSTANTS.FOREGROUND_SHADERS.CIRCLE or shader==G.CONSTANTS.FOREGROUND_SHADERS.TWO_CIRCLES or shader==G.CONSTANTS.FOREGROUND_SHADERS.HELICOID then
             local centerXY, radius=G.foregroundShaderData.args.centerXY,G.foregroundShaderData.args.radius
             return circleStrategy(self, centerXY, radius)
         elseif shader==G.CONSTANTS.FOREGROUND_SHADERS.RECTANGLE then

@@ -3,6 +3,12 @@
 ---@class strict
 ---@field [any] never
 
+local sqrt=math.sqrt
+
+function math.asinh(x)
+    return math.log(x+sqrt(1+x*x))
+end
+
 function math.acosh(x)
     return math.log(x+(x*x-1)^0.5)
 end

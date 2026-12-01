@@ -12,6 +12,8 @@ vec4 effect(vec4 color, Image texture, vec2 texture_coords, vec2 pixel_coords)
 }
 ]]
 local panelShader=love.graphics.newShader(panelShaderCode)
+local difficultySwitcher
+local difficulties
 return {
     base=base,
     init=function(self)
@@ -22,14 +24,13 @@ return {
                 x=400,y=30,align='center',width=600
             }
         )
-        local difficultySwitcher=base:child(UI.Switcher{
+        difficultySwitcher=base:child(UI.Switcher{
             x=250,y=200,
             arrange=function(_,index)
                 return index*400,index*200
             end,
             lerpRatio=0.1,
             optionConstructor=function(_,index)
-                local difficulties=G.CONSTANTS.REGULAR_DIFFICULTIES
                 local difficulty=difficulties[index]
                 if not difficulty then
                     return nil
@@ -59,7 +60,7 @@ return {
                 function(switcher)
                     if isPressed('z') then
                         SFX:play('select')
-                        local difficulty=G.CONSTANTS.REGULAR_DIFFICULTIES[switcher.currentOptionIndex]
+                        local difficulty=difficulties[switcher.currentOptionIndex]
                         G.runInfo.difficulty=difficulty
                         self:switchState(self.STATES.CHOOSE_PLAYER)
                         return
@@ -70,6 +71,14 @@ return {
         })
     end,
     enter=function(self)
+        local newDifficulties=G.UIDEF.MAIN_MENU.any.difficulties
+        if newDifficulties~=difficulties then
+            difficulties=newDifficulties
+            if difficultySwitcher then
+                difficultySwitcher.currentOptionIndex=1
+                difficultySwitcher:remakeOptions()
+            end
+        end
         self:replaceBackgroundPatternIfNot(BackgroundPattern.MainMenuTesselation)
         BGM:play('title')
     end,
