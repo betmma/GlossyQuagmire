@@ -21,7 +21,7 @@ local function speed(self)
 end
 local function redDotShotUpdate(self)
     if self.frame==1 then
-        BulletSpawner{bulletSprite=BulletSprites.rain.red,bulletSpeed=50,bulletNumber=DSWITCH{1,2,4,4},angle=0,bulletLifeFrame=life,period=DSWITCH{6,6,6,4},firstPeriod=250,lifeFrame=self.lifeFrame,bulletEvents={function(cir,args,bs)
+        BulletSpawner{bulletSprite=BulletSprites.rain.red,bulletSpeed=50,bulletNumber=DSWITCH{1,2,4,4},angle=0,bulletLifeFrame=life,period=DSWITCH{6,6,6,4,4},firstPeriod=250,lifeFrame=self.lifeFrame,bulletEvents={function(cir,args,bs)
             cir.kinematicState.dir=self.kinematicState.dir+math.pi/4*math.mod2Sign(bs.spawnTimes)
             local speedRef=cir.kinematicState.speed
             cir.speedRef=speedRef

@@ -29,7 +29,7 @@ return {
         )
         local options={
             {value='GAME_START',state='CHOOSE_DIFFICULTY',gameType=G.CONSTANTS.GAME_TYPES.FULL_GAME,difficulties=G.CONSTANTS.REGULAR_DIFFICULTIES},
-            {value='EXTRA_START',state='CHOOSE_DIFFICULTY',gameType=G.CONSTANTS.GAME_TYPES.FULL_GAME,difficulties=G.CONSTANTS.EXTRA_DIFFICULTIES,disabled=true},
+            {value='EXTRA_START',state='CHOOSE_DIFFICULTY',gameType=G.CONSTANTS.GAME_TYPES.FULL_GAME,difficulties=G.CONSTANTS.EXTRA_DIFFICULTIES},
             {value='PRACTICE',state='CHOOSE_DIFFICULTY',gameType=G.CONSTANTS.GAME_TYPES.STAGE_PRACTICE,difficulties=G.CONSTANTS.DIFFICULTIES},
             {value='SPELL_PRACTICE'},
             {value='REPLAY',state='LOAD_REPLAY'},

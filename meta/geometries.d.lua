@@ -178,3 +178,23 @@
 ---@field applyForegroundShader def.GeometryBase.applyForegroundShader
 ---@field rThetaTo def.GeometryBase.rThetaTo
 ---@field zoomFactorToScreen def.GeometryBase.zoomFactorToScreen
+
+---@class HelicoidViewConfig:ViewConfig
+---@field conformalProjection boolean true uses the conformal annulus; false uses the original top-down projection.
+
+---@class Helicoid:GeometryBase
+---@field viewConfig HelicoidViewConfig
+---@field init def.GeometryBase.init
+---@field update def.GeometryBase.update
+---@field rThetaGo def.GeometryBase.rThetaGo
+---@field distance def.GeometryBase.distance
+---@field to def.GeometryBase.to
+---@field sideToLine def.GeometryBase.sideToLine
+---@field nearestToLine def.GeometryBase.nearestToLine
+---@field toScreen def.GeometryBase.toScreen
+---@field canSimpleDraw def.GeometryBase.canSimpleDraw
+---@field applyVertexShader def.GeometryBase.applyVertexShader
+---@field applyPixelShader def.GeometryBase.applyPixelShader
+---@field applyForegroundShader def.GeometryBase.applyForegroundShader
+---@field rThetaTo def.GeometryBase.rThetaTo
+---@field zoomFactorToScreen def.GeometryBase.zoomFactorToScreen
