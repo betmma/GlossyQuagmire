@@ -234,11 +234,24 @@ end
 function Helicoid:applyForegroundShader()
     local center,rotation=self:camera()
     local seam=center-rotation+PI
+    local angle1,angle2=seam,seam
     -- A future player border can supply a world-space angle; no border physics here.
-    local border=self.viewConfig.borderAngle
+    local player=G.runInfo.player
+    local border=player.border
+    if border and border:is(Border.XYBorder) then
+        ---@cast border XYBorder
+        local minAngle,maxAngle=border.minx-rotation,border.maxx-rotation
+        -- visible range is seam-2pi to seam.
+        -- the foreground blocks angle1 to angle2, so if minAngle>seam-2pi, angle2 becomes minAngle. if maxAngle<seam, angle1 becomes maxAngle
+        angle2=math.max(minAngle,seam-PI*2)+PI*2
+        angle1=math.min(maxAngle,seam)
+    end
+    -- prevent some weird glitches from -+2pi
+    angle2=math.max(angle1+0.0001,angle2)
+    -- love.graphics.print('angle1='..angle1..', angle2='..angle2,100,100)
     G.CONSTANTS.USE_FOREGROUND_SHADER('HELICOID',{
         centerXY={self.viewConfig.screenCenter.x,self.viewConfig.screenCenter.y},
-        radius=self.radius,angle1=seam,angle2=border and border-rotation or seam,
+        radius=self.radius,angle1=angle1,angle2=angle2,
     })
 end
 

@@ -898,8 +898,8 @@ return {
                         zh_cn = 'EXTRA MODE',
                     },
                     description = {
-                        en_us = 'A dream formed by pain, hidden at the center of the spiral.',
-                        zh_cn = '磨砺痛苦而成的结晶\n深藏于螺旋之底的奢华',
+                        en_us = 'A gem formed from soul, hidden at the bottom of the spiral.',
+                        zh_cn = '磨砺灵魂而成的结晶\n深藏于螺旋之底的奢华',
                     },
                 }
             }
@@ -1247,6 +1247,16 @@ return {
                     small = {
                         en_us = 'STAGE 6   Core of the Clouds',
                         zh_cn = 'STAGE 6   闲云内部',
+                    }
+                },
+                stageEX = {
+                    main = {
+                        en_us = 'Placeholder',
+                        zh_cn = '待补',
+                    },
+                    small = {
+                        en_us = 'STAGE EX  Spiral Staircase',
+                        zh_cn = 'STAGE EX  螺旋阶梯',
                     }
                 }
             },

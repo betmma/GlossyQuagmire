@@ -136,7 +136,7 @@ G={
             SPELL_PRACTICE={lives=0,bombs=0}
         },
         ---@type table<StageKey,integer>
-        PRACTICE_START_POWER={
+        START_POWER={
             stage1=0,stage2=200,stage3=400,stage4=400,stage5=400,stage6=400,stageEX=400
         },
         ---@type integer

@@ -14,8 +14,9 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     float span = mod(angle2 - angle1, TAU);
     float t = mod(theta - angle1, TAU);
     // Directed sector, plus the fade immediately before its start and after its end.
-    // For equal angles, span=0: a single peak, not a full-circle mask.
+    // 1 - span - 0
     float sector = 1.0 - smoothstep(span, span + edge, t);
+    // 0 - 2pi - 1, after max 1 - span - 0 - 2pi - 1, 0 is visible. so t between span and 2pi is visible, so angle2 to angle1+2pi is visible
     sector = max(sector, smoothstep(TAU - edge, TAU, t));
     float outer = smoothstep(radius - 1.0, radius + 1.0, r);
     float inner = 1.0 - smoothstep(innerRadius - 1.0, innerRadius + 1.0, r);
