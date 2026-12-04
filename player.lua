@@ -123,6 +123,7 @@ function Player:update(dt)
         self:moveUpdate(dt)
     else
         self.frame=self.frame+1 -- moveUpdate -> Shape.update that increases self.frame. need to compensate for skipping moveUpdate so during replay self.frame is correct
+        self:limitInBorder() -- for moving border, if not calling this during death frames player doesn't follow border
     end
 
     -- handle invincible time from hit
