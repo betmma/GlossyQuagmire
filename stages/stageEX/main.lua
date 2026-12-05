@@ -71,20 +71,86 @@ return{
                     if i==1 then
                         DynamicUIObjs.showStageTitle('stageEX')
                     end
-                    pos.x=pos.x+math.pi
+                    pos.x=pos.x+math.pi*1.5
                 end
             end
         },
         {
             key='EX-2',
             type='midStage',
-            func=function() -- -- 16 bars=22.59s=1355 frames
+            func=function() -- 15 bars=21.18s=1270 frames
+                BGM.data[BGM.currentAudio]:seek(22.59,'seconds')
                 local geo=G.runInfo.geometry
                 ---@cast geo Helicoid
                 local player=G.runInfo.player
                 local pos=copyTable(player.kinematicState.pos)
-                wait(60)
-                wait(600)
+                local sprites={BulletSprites.bigRound.purple,BulletSprites.giant.purple}
+                local function growUpdate(self)
+                    if self.any.sentry.any.flag==self.any.index and self.any.changeTimes<2 then
+                        self.any.changeTimes=self.any.changeTimes+1
+                        if self.any.round==2 and (self.any.bulletIndex-0.5)^2>0.15 then
+                            self.kinematicState.dir=geo:to(self.kinematicState.pos,player.kinematicState.pos)
+                            local speed=self.kinematicState.speed
+                            self.kinematicState.speed=0
+                            Event.EaseEvent{obj=self,easeObj=self.kinematicState,aims={speed=speed},duration=40,progressFunc=Event.sineOProgressFunc}
+                            self:changeSprite(BulletSprites.ellipse.red)
+                        else
+                            self:changeSprite(sprites[self.any.changeTimes])
+                            if self.any.changeTimes==2 then
+                                self.batch=Asset.bulletHighlightBatch
+                            end
+                        end
+                        self.size=self.size/2
+                        Event.EaseEvent{obj=self,aims={size=self.size*2},duration=20,progressFunc=Event.sineOProgressFunc}
+                    end
+                end
+                local function spawnGrow(fairy,sentry,index,round)
+                    BulletSpawner{lifeFrame=3,period=4,firstPeriod=1,useRelativeAngle=true,bulletNumber=25,range=math.pi*1.2,bulletSpeed=(index-1)*40+30,bulletSprite=BulletSprites.rice.purple,angle=math.eval(0,0.1),bulletEvents={function (cir,args,self)
+                        cir.any={sentry=sentry,index=index,changeTimes=0,round=round,bulletIndex=args.index/self.bulletNumber}
+                    end},bulletExtraUpdate={Action.FadeIn(20,true),Action.FadeOut(20,true),growUpdate}}:bindState(fairy)
+                end
+                local beat=math.floor(3600/170) -- 21.176->21.
+                local sevenBeats=math.floor(3600/170*7) -- 148
+                local growBeats={2.5,3,3.5,9.5,10,10.5,18,19.5,21,25,25.5,26}
+                for index, value in ipairs(growBeats) do
+                    growBeats[index]=math.floor(3600/170*value)
+                end
+                for round=1,2 do -- 7.5 bars
+                    local sentry=DanmakuFuncs.sentry()
+                    sentry.any={index=1}
+                    sentry.extraUpdate = {function (self)
+                        if growBeats[self.any.index]==self.frame then
+                            self.any.flag=(self.any.index-1)%3+1
+                            self.any.index=self.any.index+1
+                            SFX:play('enemyShot3')
+                        else
+                            self.any.flag=false
+                        end
+                    end}
+                    for j=1,4 do -- 7+7+8+8
+                        pos=copyTable(player.kinematicState.pos)
+                        local sign=math.mod2Sign(j)
+                        local pos2={x=pos.x,y=140+150*sign}
+                        local fairy=Enemy{kinematicState={pos=pos2,dir=geo:to(pos2,player.kinematicState.pos),speed=10},maxhp=50,sprite=Asset.fairySprites.medium.purple,lifeFrame=300,extraUpdate={Enemy.presetActions.fadeAndHint},dropItems={powerSmall=5,point=10}}
+                        fairy:addHPProtection(60,999)
+                        local delay={21,10,sevenBeats-31}
+                        if j==3 then
+                            delay[3]=delay[3]+beat
+                        end
+                        if j==4 then
+                            delay[1]=11
+                            delay[3]=delay[3]+beat+10
+                        end
+                        for t=1,3 do
+                            spawnGrow(fairy,sentry,t,round)
+                            if t==3 then
+                                Event.EaseEvent{obj=fairy,easeObj=fairy.kinematicState,aims={speed=100},duration=30}
+                            end
+                            wait(delay[t])
+                        end
+                    end
+                end
+                -- wait(600)
             end
         },
     }

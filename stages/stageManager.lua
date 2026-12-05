@@ -342,7 +342,7 @@ function StageManager:load(stageKey, skipToSegmentKey, onlyRunOneSegment, callba
     G.runInfo.hiScore=highScoreTable[key]
     math.randomseed(G.runInfo.seed)
     if not nextStaging then -- first stage in a run
-        if not G.runInfo.replay then -- don't override replay value, especially directly playing from >1st stage
+        if not (G.runInfo.replay and G.runInfo.gameType==G.CONSTANTS.GAME_TYPES.FULL_GAME) then -- don't override full replay value, especially directly playing from >1st stage
             G.runInfo.power=G.CONSTANTS.START_POWER[stageKey]
         end
         EM.post(EM.EVENTS.RUN_START) -- same as when replay data is reset
