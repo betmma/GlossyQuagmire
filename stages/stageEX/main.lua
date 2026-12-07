@@ -50,12 +50,14 @@ return{
                         local posi={x=pos.x+math.pi*(3/4+j/12),y=pos.y}
                         local fairy=Enemy{kinematicState=copyTable{pos=posi,dir=math.pi/2,speed=0},maxhp=25,sprite=Asset.fairySprites.small.blue,lifeFrame=339+20,extraUpdate={Enemy.presetActions.fadeAndHint,Action.Finale(20)},dropItems={powerSmall=1,point=2},extraDieEffects={smallFairyDieEffect}}
                         smallFairyDieEffect(fairy)
+                        fairy.extraHitRadius=16
                         wait(beat+(j%6==0 and 1 or 0))
                     end
                     --- 8 medium fairies
                     for j=1,8 do
                         local posi={x=pos.x+math.pi*(3/4+(9-j)/8),y=pos.y+math.mod2Sign(j)*50}
                         local fairy=Enemy{kinematicState=copyTable{pos=posi,dir=math.pi/2,speed=0},maxhp=60,sprite=Asset.fairySprites.medium.blue,lifeFrame=339,extraUpdate={Enemy.presetActions.fadeAndHint},dropItems={powerSmall=2,point=3}}
+                        fairy.extraHitRadius=16
                         local bulletSpawner=BulletSpawner{lifeFrame=9999,period=20,bulletLifeFrame=300,firstPeriod=30,bulletNumber=(i-1)*2+3,bulletSpeed=0,angle=math.eval(0,99),bulletSprite=BulletSprites.ellipse.blue,bulletEvents={function (cir,args,self)
                             if args.index==1 then
                                 self.angle=self.angle+2.4
@@ -79,7 +81,7 @@ return{
             key='EX-2',
             type='midStage',
             func=function() -- 15 bars=21.18s=1270 frames
-                BGM.data[BGM.currentAudio]:seek(22.59,'seconds')
+                -- BGM.data[BGM.currentAudio]:seek(22.59,'seconds')
                 local geo=G.runInfo.geometry
                 ---@cast geo Helicoid
                 local player=G.runInfo.player
@@ -127,7 +129,7 @@ return{
                             self.any.flag=false
                         end
                     end}
-                    for j=1,4 do -- 7+7+8+8
+                    for j=1,4 do -- 7+7+8+8 beats
                         pos=copyTable(player.kinematicState.pos)
                         local sign=math.mod2Sign(j)
                         local pos2={x=pos.x,y=140+150*sign}
@@ -153,5 +155,71 @@ return{
                 -- wait(600)
             end
         },
+        {
+            key='EX-3',
+            type='midStage',
+            func=function() -- 16 bars=22.59s=1355 frames
+                BGM.data[BGM.currentAudio]:seek(43.77,'seconds')
+                local geo=G.runInfo.geometry
+                ---@cast geo Helicoid
+                local player=G.runInfo.player
+                local pos=copyTable(player.kinematicState.pos)
+                -- fairies rotating along the border
+                local shootBeats={2,2.5,3,3.5,9,9.5,10,10.5,18,19.5,21,25,25.5,26}
+                local vals={0,1,2,3,0,1,2,3,0,1,2,0,1,2}
+                for index, value in ipairs(shootBeats) do
+                    shootBeats[index]=math.floor(3600/170*value)
+                end
+                for round=1,2 do -- 7.5 bars
+                    local bulletExtraUpdate={Action.FadeIn(20,true),Action.FadeOut(20,true),function (self)
+                        self.kinematicState.speed=math.lerp(self.kinematicState.speed,round==1 and 200 or 300,0.01)
+                    end}
+                    local awry=round==1 and 0.008 or 0.005
+                    local sprite=round==1 and BulletSprites.rice.orange or BulletSprites.flame.orange
+                    local function fairyUpdate(self)
+                        self.kinematicState.pos.x=self.kinematicState.pos.x+borderSpeed
+                        if self.any.sentry.any.flag then
+                            local dir=geo:to(self.kinematicState.pos,player.kinematicState.pos)
+                            dir=math.eval(dir,self.any.sentry.any.flag*awry)
+                            Bullet{kinematicState={pos=copyTable(self.kinematicState.pos),dir=dir,speed=90},sprite=sprite,highlight=true,lifeFrame=400,extraUpdate=bulletExtraUpdate}
+                        end
+                    end
+                    local sentry=DanmakuFuncs.sentry()
+                    sentry.any={index=1}
+                    sentry.extraUpdate = {function (self)
+                        if shootBeats[self.any.index]==self.frame then
+                            self.any.flag=vals[self.any.index]
+                            self.any.index=self.any.index+1
+                            SFX:play('enemyShot3')
+                        else
+                            self.any.flag=false
+                        end
+                    end}
+                    local duration=math.ceil(3600/170*30)
+                    local function groupFairy(i)
+                        local sign=math.mod2Sign(i)
+                        local sign2=math.mod2Sign(math.ceil(i/2))
+                        local n=20
+                        for index=1,n do
+                            local x=player.border--[[@as XYBorder]].minx+math.pi*4/n*(index-0.5+sign2*0.25)
+                            local y=140+120*sign
+                            local fairy=Enemy{kinematicState={pos={x=x,y=y},dir=0,speed=0},maxhp=20,sprite=Asset.fairySprites.small.orange,lifeFrame=duration-sentry.frame,extraUpdate={Enemy.presetActions.fadeAndHint,fairyUpdate},dropItems={powerSmall=1,point=1}}
+                            fairy.any={sentry=sentry}
+                        end
+                    end
+                    Event{obj=sentry,action=function ()
+                        groupFairy(1)
+                        wait(math.ceil(3600/170*7))
+                        groupFairy(2)
+                        wait(math.ceil(3600/170*7))
+                        groupFairy(3)
+                        wait(math.ceil(3600/170*8))
+                        groupFairy(4)
+                    end}
+                    wait(duration)
+                end
+                wait(math.ceil(3600/170*4))
+            end
+        }
     }
 }

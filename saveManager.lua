@@ -192,9 +192,10 @@ SaveManager.defaultSaveData=DefaultRoot{
                 local difficultyLines=shotTypeLines[difficulty]
                 difficultyLines['ALL']=difficultyLines['ALL'] or {}
                 local stages=G.CONSTANTS.DIFFICULTIES_TO_STAGES[difficulty]
-                if #stages==1 then
-                    goto continue
-                end
+                -- practice ex starts with 8 lives and bombs, it's different from regular ex so needs its own line
+                -- if #stages==1 then
+                --     goto continue
+                -- end
                 for k, stageKey in ipairs(stages) do
                     difficultyLines[stageKey]=difficultyLines[stageKey] or {}
                 end

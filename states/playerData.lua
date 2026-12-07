@@ -81,7 +81,7 @@ return {
                 if #values>1 then
                     table.insert(values,1,'ALL')
                 else
-                    return {'ALL',stage=values[1]}
+                    return {'ALL',values[1],stage=values[1]}
                 end
                 return values
             end
