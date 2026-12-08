@@ -1,8 +1,8 @@
 -- for in-game UI like stage title, boss name, remaining time things
 
----@alias circleForegroundStrategy fun(self:UIText, centerXY:number[], radius:number):nil
----@alias rectangleForegroundStrategy fun(self:UIText, xywh:number[]):nil
----@alias ringForegroundStrategy fun(self:UIText, centerXY:number[], radius:number, innerRadius:number):nil
+---@alias circleForegroundStrategy fun(self:UIText, centerXY:number[], radius:number):any
+---@alias rectangleForegroundStrategy fun(self:UIText, xywh:number[]):any
+---@alias ringForegroundStrategy fun(self:UIText, centerXY:number[], radius:number, innerRadius:number):any
 
 ---@param circleStrategy circleForegroundStrategy
 ---@param rectangleStrategy rectangleForegroundStrategy
@@ -270,33 +270,33 @@ function makeDynamicUIObjs()
     hpBar.currentPhaseIndex=1
     hpBar.hpRatio=0
 
+    local hpBarRatioToPosCircleStrategy=function (args,centerXY,radius)
+        local ratio,upOrDown=args.ratio,args.upOrDown
+        local startAngle,endAngle=-math.pi*3/4,-math.pi/4
+        local angle=math.lerp(startAngle,endAngle,ratio)
+        local r=radius-(upOrDown and 5 or 10)
+        return {
+            x=centerXY[1]+math.cos(angle)*r,
+            y=centerXY[2]+math.sin(angle)*r,
+        }
+    end
+    local hpBarRatioToPosRectangleStrategy=function (args,xywh)
+        local ratio,upOrDown=args.ratio,args.upOrDown
+        local startx=xywh[1]+5
+        local endx=xywh[1]+xywh[3]-5
+        local y=xywh[2]+(upOrDown and 5 or 10)
+        return {
+            x=math.lerp(startx,endx,ratio),
+            y=y,
+        }
+    end
+    local hpBarRatioStrategy=strategy(hpBarRatioToPosCircleStrategy,hpBarRatioToPosRectangleStrategy)
     ---return the screen position of the hpbar at ratio percentage, at up or down side. used for mesh points
     ---@param ratio number
     ---@param upOrDown boolean true for up side of hp bar, false for down side of hp bar
     ---@return ScreenPosition
     function hpBar:ratioToPos(ratio,upOrDown)
-        local shader=G.foregroundShaderData.shader
-        if shader==G.CONSTANTS.FOREGROUND_SHADERS.CIRCLE or shader==G.CONSTANTS.FOREGROUND_SHADERS.TWO_CIRCLES or shader==G.CONSTANTS.FOREGROUND_SHADERS.RING then
-            local centerXY, radius=G.foregroundShaderData.args.centerXY,G.foregroundShaderData.args.radius
-            local startAngle,endAngle=-math.pi*3/4,-math.pi/4
-            local angle=math.lerp(startAngle,endAngle,ratio)
-            local r=radius-(upOrDown and 5 or 10)
-            return {
-                x=centerXY[1]+math.cos(angle)*r,
-                y=centerXY[2]+math.sin(angle)*r,
-            }
-        elseif shader==G.CONSTANTS.FOREGROUND_SHADERS.RECTANGLE then
-            local xywh=G.foregroundShaderData.args.xywh
-            local startx=xywh[1]+5
-            local endx=xywh[1]+xywh[3]-5
-            local y=xywh[2]+(upOrDown and 5 or 10)
-            return {
-                x=math.lerp(startx,endx,ratio),
-                y=y,
-            }
-        else
-            return {x=0,y=0}
-        end
+        return hpBarRatioStrategy{ratio=ratio,upOrDown=upOrDown}
     end
 
     ---@param phases number[] will be sorted in decreasing order but colors will not be sorted.

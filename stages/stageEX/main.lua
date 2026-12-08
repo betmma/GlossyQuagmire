@@ -220,6 +220,7 @@ return{
                 end
                 wait(math.ceil(3600/170*4))
             end
-        }
+        },
+        require"stages.stageEX.shouji"
     }
 }

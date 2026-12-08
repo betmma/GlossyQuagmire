@@ -593,6 +593,14 @@ return {
                     zh_cn = '「天道斡运」'
                 }
             }
+        },
+        ['shouji-dubhe'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Dubhe "Whirlpool of the Northern Abyss"',
+                    zh_cn = '天蓬「北冥的涡流」'
+                }
+            }
         }
     },
     levelData = {
@@ -1461,6 +1469,12 @@ return {
                         zh_cn = '6-Boss',
                     }
                 },
+                ['EX-mid'] = {
+                    name = {
+                        en_us = 'EX-MidBoss',
+                        zh_cn = 'EX-道中Boss',
+                    }
+                }
             }
         },
         SPELL_PRACTICE = {

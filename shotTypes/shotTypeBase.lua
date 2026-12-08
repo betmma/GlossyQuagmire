@@ -172,6 +172,10 @@ local function addHoming(bullet,mode,arg)
     elseif mode==HOMING_MODE.CLAMP then
         arg=arg or 0.1
     end
+    -- extra stage reimu a homing is too op. nerf homing arg here
+    if G.runInfo.geometry==G.geometries.Helicoid then
+        arg=arg/2
+    end
     bullet.homing=true
     local closestEnemy=findClosestEnemy(bullet)
     Event.LoopEvent{
