@@ -17,8 +17,11 @@ local midboss=BossManager.BossSegment{
     end,
     rounds={
         BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.phecda"
+        }},
+        BossManager.BossRound{phases={
             require"stages.stageEX.shoujiSpells.dubhe"
-        }}
+        }},
     }
 }
 return midboss

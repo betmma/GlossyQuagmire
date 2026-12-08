@@ -190,9 +190,9 @@ local laserPrepInit=function(self,params)
     self.safe=true
 end
 
---- shrinks and expands and become unsafe
+--- shrinks and expands and ease transparency to 1 and become unsafe
 --- @param prepTime integer frame when the laser become unsafe
----@param initTransparency? number init transparency. can set transparency in GeoLaser's init, this param is to hint you to set a <1 value.
+---@param initTransparency? number init transparency. can set transparency in GeoLaser's init, this param is to hint you to set a <1 value as before prepTime it should be half transparent.
 ---@param window? integer duration of shrink and expand. default to 10
 ---@param minSize? number size at prepTime. default to 0.1
 --- @return Action

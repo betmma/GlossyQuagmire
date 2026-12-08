@@ -601,6 +601,14 @@ return {
                     zh_cn = '天蓬「北冥的涡流」'
                 }
             }
+        },
+        ['shouji-phecda'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Phecda "Verdant Blitz"',
+                    zh_cn = '天冲「苍碧的急袭」'
+                }
+            }
         }
     },
     levelData = {
