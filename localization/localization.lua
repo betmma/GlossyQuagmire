@@ -597,7 +597,7 @@ return {
         ['shouji-dubhe'] = {
             __default__ = {
                 name = {
-                    en_us = 'Dubhe "Whirlpool of the Northern Abyss"',
+                    en_us = 'Dubhe "Northern Abyss Whirlpool"',
                     zh_cn = '天蓬「北冥的涡流」'
                 }
             }
@@ -607,6 +607,14 @@ return {
                 name = {
                     en_us = 'Phecda "Verdant Blitz"',
                     zh_cn = '天冲「苍碧的急袭」'
+                }
+            }
+        },
+        ['shouji-tianren'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Tianren "Quarry Dust"',
+                    zh_cn = '天任「矿山的飘尘」'
                 }
             }
         }
