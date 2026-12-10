@@ -17,6 +17,9 @@ local midboss=BossManager.BossSegment{
     end,
     rounds={
         BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.megrez"
+        }},
+        BossManager.BossRound{phases={
             require"stages.stageEX.shoujiSpells.tianren"
         }},
         BossManager.BossRound{phases={

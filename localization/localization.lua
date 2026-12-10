@@ -613,8 +613,16 @@ return {
         ['shouji-tianren'] = {
             __default__ = {
                 name = {
-                    en_us = 'Tianren "Quarry Dust"',
-                    zh_cn = '天任「矿山的飘尘」'
+                    en_us = 'Tianren "LandSlide Dust"',
+                    zh_cn = '天任「山崩的飘尘」'
+                }
+            }
+        },
+        ['shouji-megrez'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Megrez "Nine Character Mantra"',
+                    zh_cn = '天权「九字的真言」'
                 }
             }
         }
