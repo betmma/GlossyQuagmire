@@ -625,6 +625,14 @@ return {
                     zh_cn = '天权「九字的真言」'
                 }
             }
+        },
+        ['shouji-tianying'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Tianying "Crimson-Violet Corolla"',
+                    zh_cn = '天英「紫红的花冠」'
+                }
+            }
         }
     },
     levelData = {
