@@ -622,7 +622,7 @@ return {
             __default__ = {
                 name = {
                     en_us = 'Megrez "Nine Character Mantra"',
-                    zh_cn = '天权「九字的真言」'
+                    zh_cn = '天辅「九字的真言」'
                 }
             }
         },
@@ -639,6 +639,14 @@ return {
                 name = {
                     en_us = 'Merak "Alternating Chills and Fever"',
                     zh_cn = '天芮「往来的寒热」'
+                }
+            }
+        },
+        ['shouji-alkaid'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Alkaid "Eight Inversion Pillars"',
+                    zh_cn = '天柱「逆转的八柱」'
                 }
             }
         }
