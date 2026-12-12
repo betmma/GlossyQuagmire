@@ -633,6 +633,14 @@ return {
                     zh_cn = '天英「紫红的花冠」'
                 }
             }
+        },
+        ['shouji-merak'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Merak "Alternating Chills and Fever"',
+                    zh_cn = '天芮「往来的寒热」'
+                }
+            }
         }
     },
     levelData = {
