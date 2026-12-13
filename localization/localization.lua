@@ -649,6 +649,14 @@ return {
                     zh_cn = '天柱「逆转的八柱」'
                 }
             }
+        },
+        ['shouji-mizar'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Mizar "Cogwheels of Wealth"',
+                    zh_cn = '天心「财禄的齿轮」'
+                }
+            }
         }
     },
     levelData = {

@@ -1,4 +1,4 @@
-VERSION="0.7.3.11"
+VERSION="0.7.3.12"
 WINDOW_WIDTH,WINDOW_HEIGHT=love.graphics.getDimensions()
 GAME_NAME="Glossy Quagmire"
 IS_WEB=type(jit)~="table"
