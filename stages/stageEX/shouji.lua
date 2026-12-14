@@ -17,28 +17,31 @@ local midboss=BossManager.BossSegment{
     end,
     rounds={
         BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.mizar"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.alkaid"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.merak"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.tianying"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.megrez"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.tianren"
+            require"stages.stageEX.shoujiSpells.dubhe"
         }},
         BossManager.BossRound{phases={
             require"stages.stageEX.shoujiSpells.phecda"
         }},
         BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.dubhe"
+            require"stages.stageEX.shoujiSpells.tianren"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.megrez"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.tianying"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.merak"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.alkaid"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.mizar"
+        }},
+        BossManager.BossRound{phases={
+            require"stages.stageEX.shoujiSpells.alioth"
         }},
     }
 }

@@ -645,7 +645,7 @@ return {
         ['shouji-alkaid'] = {
             __default__ = {
                 name = {
-                    en_us = 'Alkaid "Eight Inversion Pillars"',
+                    en_us = 'Alkaid "Inversion of Eight Pillars"',
                     zh_cn = '天柱「逆转的八柱」'
                 }
             }
@@ -655,6 +655,14 @@ return {
                 name = {
                     en_us = 'Mizar "Cogwheels of Wealth"',
                     zh_cn = '天心「财禄的齿轮」'
+                }
+            }
+        },
+        ['shouji-alioth'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Alioth "Collapsing Bagua Diagram"',
+                    zh_cn = '天禽「坍缩的卦图」'
                 }
             }
         }

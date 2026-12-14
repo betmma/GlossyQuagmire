@@ -21,6 +21,7 @@ return BossManager.SpellcardPhase{
                 SFX:play('enemyPowerfulShot')
             end
         end}
+        local speedMult=DSWITCH{0.9,1}
         local bulletUpdate={Action.FadeIn(90,true),Action.ZoomIn(60,2),Action.FadeOut(20,true),function(self)
             local x,y=self.kinematicState.pos.x,self.kinematicState.pos.y
             local dx=self.any.dx*(1-math.exp(-sentry.frame/100))
@@ -41,8 +42,8 @@ return BossManager.SpellcardPhase{
             for j=-3,14 do
                 local y=math.lerp(0,300,(j-0.5)/10)
                 local pos={x=x,y=y}
-                local bullet=Bullet{kinematicState={pos=pos,dir=geo:to(pos,{x=x,y=y+5}),speed=0},lifeFrame=9999,sprite=BulletSprites.stone[j>5.5 and 'white' or 'black'],extraUpdate=bulletUpdate,spriteExtraDirection=math.pi/4}
-                bullet.any={dx=j>5.5 and math.pi/180 or -math.pi/240,phase=math.pi*8/n*i,y0=y}
+                local bullet=Bullet{kinematicState={pos=pos,dir=geo:to(pos,{x=x,y=y+5}),speed=0},lifeFrame=1800,sprite=BulletSprites.stone[j>5.5 and 'white' or 'black'],extraUpdate=bulletUpdate,spriteExtraDirection=math.pi/4,invincible=true}
+                bullet.any={dx=(j>5.5 and math.pi/180 or -math.pi/240)*speedMult,phase=math.pi*8/n*i,y0=y}
             end
         end
     end

@@ -13,11 +13,15 @@ return BossManager.SpellcardPhase{
         local border=player.border
         ---@cast border XYBorder
         local sentry=DanmakuFuncs.sentry()
+        sentry:bindState(boss)
         local bulletUpdate={Action.FadeIn(10,true),Action.FadeOut(10,true)}
         local pointUpdate={Action.FadeIn(20,true),Action.ZoomIn(20),Action.FadeOut(20,true),function(self)
             self.kinematicState.pos=geo:rThetaGo(self.any.core.kinematicState.pos,self.any.r,self.any.angle+self.any.omega*self.frame)
             if self.frame%1==0 then
                 Bullet{kinematicState={pos=copyTable(self.kinematicState.pos),dir=0,speed=0},lifeFrame=120,sprite=BulletSprites.coin[self.any.color],highlight=true,extraUpdate=bulletUpdate}
+            end
+            if sentry.removed then
+                self:remove()
             end
         end}
         local colors={'red','yellow','blue'}
@@ -44,7 +48,7 @@ return BossManager.SpellcardPhase{
                 elseif mode==2 then
                     r,angle,omega=150/num*i,angle0,math.pi/40*sign*sign2
                 elseif mode==3 then
-                    r,angle,omega=150/num*i,angle0,math.pi/40*math.mod2Sign(i)
+                    r,angle,omega=150/num*i,angle0,math.pi/60*math.mod2Sign(i)
                 end
                 local point=Bullet{lifeFrame=core.lifeFrame,extraUpdate=pointUpdate,sprite=BulletSprites.coin[color],spriteRotationSpeed=0.1*sign}
                 point.any={core=core,r=r,angle=angle,omega=omega,color=color}

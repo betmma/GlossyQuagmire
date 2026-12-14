@@ -13,6 +13,8 @@ return BossManager.SpellcardPhase{
         local border=player.border
         ---@cast border XYBorder
         local sentry=DanmakuFuncs.sentry()
+        sentry.lifeFrame=1800
+        sentry:bindState(boss)
         local bulletUpdate={Action.ZoomIn(10,1,2,true),Action.FadeIn(10,true),Action.ZoomOut(20),function (self)
             self.kinematicState.speed=math.lerp(self.kinematicState.speed,200,0.005)
         end}

@@ -11,6 +11,7 @@ return BossManager.SpellcardPhase{
         ---@cast geo Helicoid
         local player=G.runInfo.player
         local sentry=DanmakuFuncs.sentry()
+        sentry:bindState(boss)
         local bulletUpdate={Action.ZoomIn(20),function (self)
             if self.kinematicState.pos.y>280 and not self.flag then
                 self.flag=true
@@ -46,14 +47,14 @@ return BossManager.SpellcardPhase{
                 end
             end}
         end}
-        BulletSpawner{lifeFrame=9999,bulletNumber=3,bulletSpeed=280,bulletSprite=BulletSprites.bigRound.orange,highlight=true,period=5,range=math.pi/2,angle=math.eval(0,9),bulletEvents={function (cir,args,self)
+        BulletSpawner{lifeFrame=9999,bulletNumber=3,bulletSpeed=280,bulletSprite=BulletSprites.bigRound.orange,highlight=true,period=5,firstPeriod=120,range=math.pi/2,angle=math.eval(0,9),bulletEvents={function (cir,args,self)
             if args.index==1 then
                 self.angle=self.angle+math.pi/18
             end
         end},bulletExtraUpdate={Action.ZoomIn(20),Action.ZoomOut(20),function (self)
             self.kinematicState.speed=math.lerp(self.kinematicState.speed,70,0.005)
         end},bulletLifeFrame=300}:bindState(boss)
-        BulletSpawner{lifeFrame=9999,bulletNumber=3,bulletSpeed=240,bulletSprite=BulletSprites.bigRound.yellow,highlight=true,period=5,range=math.pi/2,angle=math.eval(0,9),bulletEvents={function (cir,args,self)
+        BulletSpawner{lifeFrame=9999,bulletNumber=3,bulletSpeed=240,bulletSprite=BulletSprites.bigRound.yellow,highlight=true,period=5,firstPeriod=240,range=math.pi/2,angle=math.eval(0,9),bulletEvents={function (cir,args,self)
             if args.index==1 then
                 self.angle=self.angle-math.pi/24
             end

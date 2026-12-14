@@ -13,6 +13,7 @@ return BossManager.SpellcardPhase{
         ---@cast geo Helicoid
         local player=G.runInfo.player
         local sentry=DanmakuFuncs.sentry()
+        sentry:bindState(boss)
         local bulletUpdate={Action.ZoomIn(20),Action.FadeIn(20,true),Action.ZoomOut(20),function (self)
             if self.any.sentry.any.changeColorFlag then
                 self.spriteColor[2]=self.spriteColor[2]*0.97
@@ -75,6 +76,9 @@ return BossManager.SpellcardPhase{
                     local distance=math.distance(curve.points[1][1],curve.points[1][2],curve.points[4][1],curve.points[4][2])
                     local number=math.clamp(math.ceil(distance*20),2,20)
                     for k=0,number-1 do
+                        if sentry.removed then
+                            return
+                        end
                         local x,y,dx,dy,width=evalBezier(curve,k/number)
                         -- calculate global pos
                         local r,angle=math.xy2rTheta(x,y)
