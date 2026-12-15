@@ -4,6 +4,7 @@ return BossManager.SpellcardPhase{
     bonusScore=30000,
     time=1800,
     hp=1600,
+    condition={players={MARISA=true}},
     dropItems={powerSmall=25,point=25},
     func=function(self, boss)
         boss:addHPProtection(600,10)

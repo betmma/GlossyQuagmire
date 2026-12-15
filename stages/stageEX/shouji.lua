@@ -17,31 +17,19 @@ local midboss=BossManager.BossSegment{
     end,
     rounds={
         BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.dubhe"
+            require"stages.stageEX.shoujiSpells.merak",
+            require"stages.stageEX.shoujiSpells.alioth",
+            require"stages.stageEX.shoujiSpells.dubhe",
         }},
         BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.phecda"
+            require"stages.stageEX.shoujiSpells.mizar",
+            require"stages.stageEX.shoujiSpells.tianying",
+            require"stages.stageEX.shoujiSpells.megrez",
         }},
         BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.tianren"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.megrez"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.tianying"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.merak"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.alkaid"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.mizar"
-        }},
-        BossManager.BossRound{phases={
-            require"stages.stageEX.shoujiSpells.alioth"
+            require"stages.stageEX.shoujiSpells.tianren",
+            require"stages.stageEX.shoujiSpells.phecda",
+            require"stages.stageEX.shoujiSpells.alkaid",
         }},
     }
 }
