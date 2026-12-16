@@ -90,24 +90,19 @@ return{
                 local function growUpdate(self)
                     if self.any.sentry.any.flag==self.any.index and self.any.changeTimes<2 then
                         self.any.changeTimes=self.any.changeTimes+1
-                        if self.any.round==2 and (self.any.bulletIndex-0.5)^2>0.15 then
-                            self.kinematicState.dir=geo:to(self.kinematicState.pos,player.kinematicState.pos)
-                            local speed=self.kinematicState.speed
-                            self.kinematicState.speed=0
-                            Event.EaseEvent{obj=self,easeObj=self.kinematicState,aims={speed=speed},duration=40,progressFunc=Event.sineOProgressFunc}
-                            self:changeSprite(BulletSprites.ellipse.red)
-                        else
-                            self:changeSprite(sprites[self.any.changeTimes])
-                            if self.any.changeTimes==2 then
-                                self.batch=Asset.bulletHighlightBatch
-                            end
+                        self:changeSprite(sprites[self.any.changeTimes])
+                        if self.any.changeTimes==2 then
+                            self.batch=Asset.bulletHighlightBatch
                         end
                         self.size=self.size/2
                         Event.EaseEvent{obj=self,aims={size=self.size*2},duration=20,progressFunc=Event.sineOProgressFunc}
                     end
                 end
                 local function spawnGrow(fairy,sentry,index,round)
-                    BulletSpawner{lifeFrame=3,period=4,firstPeriod=1,useRelativeAngle=true,bulletNumber=25,range=math.pi*1.2,bulletSpeed=(index-1)*40+30,bulletSprite=BulletSprites.rice.purple,angle=math.eval(0,0.1),bulletEvents={function (cir,args,self)
+                    BulletSpawner{lifeFrame=3,period=4,firstPeriod=1,useRelativeAngle=true,bulletNumber=25+(round-1)*10,range=math.pi*1.2,bulletSpeed=(index-1)*40+30,bulletSprite=BulletSprites.rice.purple,angle=math.eval(0,0.1),bulletEvents={function (cir,args,self)
+                        if round==2 then
+                            cir.kinematicState.speed=cir.kinematicState.speed*(math.abs(args.index/self.bulletNumber*8%1-0.5)*0.2+0.8)
+                        end
                         cir.any={sentry=sentry,index=index,changeTimes=0,round=round,bulletIndex=args.index/self.bulletNumber}
                     end},bulletExtraUpdate={Action.FadeIn(20,true),Action.FadeOut(20,true),growUpdate}}:bindState(fairy)
                 end
@@ -159,7 +154,7 @@ return{
             key='EX-3',
             type='midStage',
             func=function() -- 16 bars=22.59s=1355 frames
-                BGM.data[BGM.currentAudio]:seek(43.77,'seconds')
+                -- BGM.data[BGM.currentAudio]:seek(43.77,'seconds')
                 local geo=G.runInfo.geometry
                 ---@cast geo Helicoid
                 local player=G.runInfo.player
@@ -221,6 +216,90 @@ return{
                 wait(math.ceil(3600/170*4))
             end
         },
-        require"stages.stageEX.shouji"
+        require"stages.stageEX.shouji",
+        {
+            key='EX-4',
+            type='midStage',
+            skip=function ()
+                setBorderSpeed(math.pi/240)
+            end,
+            func=function() -- 36s
+                setBorderSpeed(math.pi/240)
+                local geo=G.runInfo.geometry
+                ---@cast geo Helicoid
+                local player=G.runInfo.player
+                local border=player.border
+                ---@cast border XYBorder
+                local pos=copyTable(player.kinematicState.pos)
+                local bulletExtraUpdate={Action.FadeIn(10,true),Action.FadeOut(15,true),function (self)
+                    self.kinematicState.speed=math.min(self.kinematicState.speed+0.5,120)
+                end}
+                local bulletExtraUpdate2={Action.FadeIn(10,true),Action.ZoomIn(20),Action.FadeOut(15,true),function (self)
+                    self.kinematicState.speed=math.min(self.kinematicState.speed+0.5,240)
+                    self.kinematicState.dir=self.kinematicState.dir+self.any.omega
+                end}
+                local warningUpdate={Action.FadeIn(10,false)}
+                local fairyUpdate=function (self)
+                    if (self.any.mode==0 or self.frame%6<3) and self.frame<300 then
+                        Bullet{kinematicState={pos=copyTable(self.kinematicState.pos),dir=self.kinematicState.dir+math.pi/2*math.mod2Sign(math.ceil((self.frame+1)/6)),speed=0},sprite=BulletSprites.scale.green,lifeFrame=360,extraUpdate=bulletExtraUpdate}
+                        SFX:play('enemyShot')
+                    end
+                    if self.any.mode>=1 and self.frame<300 and self.frame%12==4 then
+                        Bullet{kinematicState={pos=copyTable(self.kinematicState.pos),dir=geo:to(self.kinematicState.pos,player.kinematicState.pos),speed=-60},sprite=BulletSprites.bigStar.green,lifeFrame=360,extraUpdate=bulletExtraUpdate2}.any={omega=math.eval(0,1/300)}
+                        SFX:play('enemyShot2')
+                    end
+                    if self.frame>480 then
+                        self.kinematicState.pos.x=math.lerp(self.kinematicState.pos.x,player.kinematicState.pos.x,0.002*math.smoothstep((self.frame-480)/60))
+                        -- local r,theta=geo:rThetaTo(self.kinematicState.pos,player.kinematicState.pos)
+                        -- self.kinematicState.dir=theta
+                        -- self.kinematicState.speed=r*0.1*math.smoothstep((self.frame-480)/60)
+                        return
+                    end
+                    local ratio=1
+                    if self.frame<60 then
+                        ratio=math.smoothstep(self.frame/60)
+                    end
+                    if self.frame>240 then
+                        ratio=math.exp(-(self.frame-240)/60)
+                    end
+                    local x,y=self.kinematicState.pos.x,self.kinematicState.pos.y
+                    local x2,y2=x+math.pi/60*ratio,140+150*math.sin(self.any.phase+self.any.omega*ratio)*(math.min(1,ratio*2.718)*0.5+0.5)
+                    self.any.phase=self.any.phase+self.any.omega*ratio
+                    self.kinematicState.dir=geo:to(self.kinematicState.pos,{x=x2,y=y2})
+                    self.kinematicState.pos={x=x2,y=y2}
+                    -- warning
+                    if self.frame<240 then
+                        local t=60
+                        local nx,ny=x+math.pi/60*ratio*t,140+150*math.sin(self.any.phase+self.any.omega*ratio*t)
+                        Bullet{kinematicState={pos={x=nx,y=ny},dir=0,speed=0},sprite=BulletSprites.cross.red,size=2,highlight=true,lifeFrame=t,safe=true,extraUpdate=warningUpdate,spriteColor={1,0.5,0.5,0.5}}
+                    end
+                end
+                local sentry=DanmakuFuncs.sentry()
+                sentry.lifeFrame=2160
+                local function spawn(omega,phase,mode)
+                    local pos1={x=math.max(border.minx,player.kinematicState.pos.x-math.pi),y=140+150*math.sin(phase)}
+                    local fairy=Enemy{kinematicState={pos=pos1,dir=0,speed=0},maxhp=200,sprite=Asset.fairySprites.large.green,lifeFrame=sentry.lifeFrame-sentry.frame,extraUpdate={Enemy.presetActions.fadeAndHint,fairyUpdate},dropItems={powerSmall=15,point=10}}
+                    fairy:addHPProtection(300,10)
+                    fairy.any={mode=mode,phase=phase,omega=omega}
+                    SFX:play('enemyPowerfulShot')
+                end
+                -- spawn(math.pi/60,math.pi/2,0)
+                -- wait(480)
+                spawn(math.pi/30,-math.pi/2,0)
+                wait(480)
+                for i=1,2 do
+                    spawn(math.pi/30,math.pi*i,0)
+                end
+                wait(480)
+                for i=1,3 do
+                    spawn(math.pi/45,math.pi*2/3*i,1)
+                end
+                wait(480)
+                for i=1,4 do
+                    spawn(math.pi/60,math.pi*2/4*i,1)
+                end
+                wait(720)
+            end
+        }
     }
 }

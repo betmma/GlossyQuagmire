@@ -21,6 +21,7 @@ function math.sigmoid(x)
     return 1/(1+math.exp(-x))
 end
 
+-- x<0 -> 0, x>1 -> 1
 function math.smoothstep(x)
     if x<0 then
         return 0
