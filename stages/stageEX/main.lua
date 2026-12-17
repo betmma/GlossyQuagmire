@@ -114,6 +114,7 @@ return{
                 end
                 for round=1,2 do -- 7.5 bars
                     local sentry=DanmakuFuncs.sentry()
+                    sentry.lifeFrame=1300
                     sentry.any={index=1}
                     sentry.extraUpdate = {function (self)
                         if growBeats[self.any.index]==self.frame then
@@ -180,6 +181,7 @@ return{
                         end
                     end
                     local sentry=DanmakuFuncs.sentry()
+                    sentry.lifeFrame=1300
                     sentry.any={index=1}
                     sentry.extraUpdate = {function (self)
                         if shootBeats[self.any.index]==self.frame then
@@ -299,6 +301,70 @@ return{
                     spawn(math.pi/60,math.pi*2/4*i,1)
                 end
                 wait(720)
+            end
+        },
+        {
+            key='EX-5',
+            type='midStage',
+            func=function () -- 30s
+                local geo=G.runInfo.geometry
+                ---@cast geo Helicoid
+                local player=G.runInfo.player
+                local border=player.border
+                ---@cast border XYBorder
+                local duration=180
+                local sentry=DanmakuFuncs.sentry()
+                sentry.lifeFrame=1500
+                local bulletExtraUpdate={Action.FadeIn(10,true),Action.FadeOut(15,true),function (self)
+                    if not border:isInside(self.kinematicState.pos) and not self.flag then
+                        self.flag=true
+                        self.lifeFrame=self.frame+15
+                    end
+                    -- self.kinematicState.speed=math.min(self.kinematicState.speed+0.5,120)
+                end}
+                local function fairyUpdate(self)
+                    local pos={x=self.kinematicState.pos.x,y=self.kinematicState.pos.y}
+                    self.kinematicState.pos.x=self.kinematicState.pos.x+self.any.omega
+                    self.any.omega=self.any.omega+self.any.beta
+                    self.kinematicState.pos.y=self.kinematicState.pos.y+self.any.dy
+                    if sentry.frame>240 and self.frame==self.any.t then
+                        Effect.Larger{kinematicState=self.kinematicState,sprite=BulletSprites.shockwave.blue,size=2,growSpeed=-2/30,animationFrame=30,spriteTransparency=0.8}
+                        BulletSpawner{--[[kinematicState=copyTable(self.kinematicState),]]period=1,lifeFrame=math.clamp(sentry.frame/1500*50-12,16,38),angle=geo:to(pos,player.kinematicState.pos),bulletNumber=1,bulletSprite=BulletSprites.bigStar.blue,bulletLifeFrame=240,bulletExtraUpdate=bulletExtraUpdate,bulletSpeed=180+self.any.side*80,highlight=true,bulletEvents={function (cir,args,self)
+                            cir.spriteExtraDirection=self.spawnTimes*0.4
+                            cir.spriteRotationSpeed=0.1
+                        end}}:bindState(self)
+                        SFX:play('EnemyShot2')
+                    end
+                    if self.frame%3==0 and self.frame+20<self.lifeFrame then
+                        local flag=false--math.abs(self.any.omega)<0.01
+                        local dir=geo:to(pos,self.kinematicState.pos)--math.modClamp(geo:to(pos,self.kinematicState.pos),geo:to(pos,player.kinematicState.pos),math.pi/3)
+                        Bullet{kinematicState={pos=copyTable(self.kinematicState.pos),dir=dir,speed=0},sprite=BulletSprites.flame.blue,lifeFrame=flag and 360 or 40,extraUpdate=bulletExtraUpdate,highlight=true}
+                        SFX:play('EnemyShot')
+                    end
+                end
+                -- move from minx or maxx move to minx+duration*borderTargetSpeed+moveAngle or maxx+duration*borderTargetSpeed-moveAngle in duration then move backward until leaving border
+                local function spawnFairy(side,moveAngle)
+                    local durationi=duration*math.smoothstep(moveAngle/math.pi)
+                    local omega0=moveAngle/durationi*2
+                    local beta=-omega0/durationi
+                    local x=border.minx
+                    local y=math.eval(140,135)
+                    local dy=math.eval(140-y,120)/durationi
+                    if side==-1 then
+                        x=border.maxx
+                        omega0=-omega0
+                        beta=-beta
+                    end
+                    omega0=omega0+borderTargetSpeed
+                    local fairy=Enemy{kinematicState={pos={x=x,y=y},dir=0,speed=0},maxhp=20,sprite=Asset.fairySprites.small.blue,lifeFrame=durationi*2,extraUpdate={Enemy.presetActions.fadeAndHint,fairyUpdate},dropItems={powerSmall=2,point=1}}
+                    fairy.any={omega=omega0,beta=beta,dy=dy,t=math.ceil(durationi),side=side}
+                    fairy:addHPProtection(durationi,20)
+                end
+                for i=1,150 do
+                    spawnFairy(math.mod2Sign(i),math.min(1,i/40)*math.pi*1.6)
+                    wait(10)
+                end
+                wait(300)
             end
         }
     }
