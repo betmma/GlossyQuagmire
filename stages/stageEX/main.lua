@@ -18,6 +18,7 @@ end
 ---@type OneStageDataRaw
 return{
     init=function(stageKey)
+        G.geometries.Helicoid.period=nil
         borderSpeed=0
         borderTargetSpeed=0
         borderEvent=nil
@@ -28,6 +29,7 @@ return{
         StageManager.commonStageInit(stageKey)
     end,
     segments={
+        require"stages.stageEX.juzu",
         {
             key='EX-1',
             type='midStage',
@@ -306,6 +308,15 @@ return{
         {
             key='EX-5',
             type='midStage',
+            skip=function ()
+                G.geometries.Helicoid.period=math.pi*4
+                local player=G.runInfo.player
+                local border=player.border
+                ---@cast border XYBorder
+                setBorderSpeed(0)
+                border.minx=-99
+                border.maxx=99
+            end,
             func=function () -- 30s
                 local geo=G.runInfo.geometry
                 ---@cast geo Helicoid
@@ -364,8 +375,12 @@ return{
                     spawnFairy(math.mod2Sign(i),math.min(1,i/40)*math.pi*1.6)
                     wait(10)
                 end
+                G.geometries.Helicoid.period=math.pi*4
+                setBorderSpeed(0)
+                border.minx=-99
+                border.maxx=99
                 wait(300)
             end
-        }
+        },
     }
 }

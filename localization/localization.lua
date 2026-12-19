@@ -665,6 +665,14 @@ return {
                     zh_cn = '天禽「坍缩的卦图」'
                 }
             }
+        },
+        ['juzu-lovi'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Taboo "Løvi"',
+                    zh_cn = '禁忌「勒维」'
+                }
+            }
         }
     },
     levelData = {
@@ -1538,7 +1546,13 @@ return {
                         en_us = 'EX-MidBoss',
                         zh_cn = 'EX-道中Boss',
                     }
-                }
+                },
+                ['EX-boss'] = {
+                    name = {
+                        en_us = 'EX-Boss',
+                        zh_cn = 'EX-Boss',
+                    }
+                },
             }
         },
         SPELL_PRACTICE = {
