@@ -288,5 +288,6 @@ BackgroundPattern.CoraSpell=love.filesystem.load("backgrounds/coraSpell.lua")(Wa
 BackgroundPattern.Stage4Rooms=love.filesystem.load("backgrounds/stage4Rooms.lua")(WalkerShader)
 BackgroundPattern.Stage5S2R=love.filesystem.load("backgrounds/stage5S2R.lua")(WalkerShader)
 BackgroundPattern.Stage6S3=love.filesystem.load("backgrounds/stage6S3.lua")(WalkerShader)
+BackgroundPattern.StageEXNil=love.filesystem.load("backgrounds/stageEXNil.lua")(WalkerShader)
 
 return BackgroundPattern

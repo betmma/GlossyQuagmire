@@ -20,9 +20,8 @@ vec4 effect(vec4 color, Image tex, vec2 texture_coords, vec2 screen_coords) {
     // 0 - 2pi - 1, after max 1 - span - 0 - 2pi - 1, 0 is visible. so t between span and 2pi is visible, so angle2 to angle1+2pi is visible
     sector = max(sector, smoothstep(TAU - angleEdge, TAU, t));
     float outer = smoothstep(radius - 1.0, radius + 1.0, dist);
-    float inner = 1.0 - smoothstep(innerRadius - 1.0, innerRadius + 1.0, dist);
     vec4 texcolor = Texel(tex, texture_coords) * color;
-    float alpha = -smoothstep(innerRadius/2.0,innerRadius,dist)+1.0;
+    float alpha = (1.0-smoothstep(innerRadius/2.0,innerRadius,dist))*0.7;
     alpha=max(alpha,outer);
     alpha=max(alpha,sector);
     vec3 whiteColor=vec3(1.0,1.0,1.0);

@@ -23,13 +23,13 @@ return{
         borderTargetSpeed=0
         borderEvent=nil
         setBorderSpeed(math.pi/338.8)
-        G:replaceBackgroundPatternIfNot(BackgroundPattern.Empty)
+        G:replaceBackgroundPatternIfNot(BackgroundPattern.StageEXNil)
         local border=Border.XYBorder{minx=-math.pi,maxx=math.pi*3,miny=0,maxy=280}
         G.runInfo.player.border=border
         StageManager.commonStageInit(stageKey)
     end,
     segments={
-        require"stages.stageEX.juzu",
+        require"stages.stageEX.juzu", -- put it at first during development
         {
             key='EX-1',
             type='midStage',
