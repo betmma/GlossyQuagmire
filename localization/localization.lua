@@ -673,7 +673,15 @@ return {
                     zh_cn = '禁忌「勒维」'
                 }
             }
-        }
+        },
+        ['juzu-manji'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Evil Spirits "Bewitching Bird Living in the Zen Temple"',
+                    zh_cn = '魍魉「栖息于禅寺的妖鸟」'
+                }
+            }
+        },
     },
     levelData = {
     },

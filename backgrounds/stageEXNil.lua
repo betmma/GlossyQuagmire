@@ -28,7 +28,7 @@ function StageEXNil:new()
         shader:send('translation',pos)
         shader:send('pitch',self.cam_pitch+0.26*math.sin(t))
         shader:send('yaw',self.cam_yaw+0.26*math.cos(t*1.17))
-        shader:send('roll',self.cam_roll)
+        shader:send('roll',self.cam_roll+G.runInfo.player.viewDirection)
     end
 end
 
