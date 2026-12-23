@@ -22,7 +22,7 @@ return BossManager.SpellcardPhase{
             self.kinematicState.speed=math.lerp(self.kinematicState.speed,360,0.01)
         end}
         local function warning(pos,time,size)
-            Bullet{kinematicState={pos=pos,speed=0,dir=0},sprite=BulletSprites.round.yellow,lifeFrame=time,invincible=true,highlight=true,safe=true,spriteColor={1,0.5,0.5,0.5},extraUpdate={Action.FadeIn(10,false),Action.FadeOut(30,false)},size=size*4}
+            Bullet{kinematicState={pos=pos,speed=0,dir=0},sprite=BulletSprites.round.yellow,lifeFrame=time,invincible=true,highlight=true,safe=true,spriteColor={1,1,0.5,0.5},extraUpdate={Action.FadeIn(10,false),Action.FadeOut(30,false)},size=size*4}
         end
         local laserUpdate=function (self)
             self.kinematicState.pos.x=self.any.angle0+self.any.core.any.dir

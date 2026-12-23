@@ -19,6 +19,7 @@ local boss=BossManager.BossSegment{
         BossManager.BossRound{phases={
             require"stages.stageEX.juzuSpells.lovi",
             require"stages.stageEX.juzuSpells.manji",
+            require"stages.stageEX.juzuSpells.taira",
         }},
     }
 }

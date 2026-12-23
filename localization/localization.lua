@@ -682,6 +682,14 @@ return {
                 }
             }
         },
+        ['juzu-taira'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Prescribed "Curse of Taira-no-Masakado"',
+                    zh_cn = '时效「平将门的诅咒」'
+                }
+            }
+        },
     },
     levelData = {
     },
