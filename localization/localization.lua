@@ -690,6 +690,30 @@ return {
                 }
             }
         },
+        ['juzu-extraction'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Extraction "Essense of Life"',
+                    zh_cn = '提取「生之精华」'
+                }
+            }
+        },
+        ['juzu-decomposition'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Decomposition "Fossil of Love"',
+                    zh_cn = '分解「恋之化石」'
+                }
+            }
+        },
+        ['juzu-recursion'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Recursion "Limit of Logic"',
+                    zh_cn = '递回「论之极限」'
+                }
+            }
+        },
     },
     levelData = {
     },
@@ -784,6 +808,16 @@ return {
             name = {
                 en_us = 'Enri Tengai',
                 zh_cn = '天盖艳离'
+            },
+            nickname = {
+                en_us = '',
+                zh_cn = ''
+            }
+        },
+        juzu = {
+            name = {
+                en_us = 'Juzu Sasae',
+                zh_cn = '佐佐江寿珠'
             },
             nickname = {
                 en_us = '',
