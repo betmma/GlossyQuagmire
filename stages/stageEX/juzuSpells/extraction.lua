@@ -45,6 +45,7 @@ return BossManager.SpellcardPhase{
                     end
                     wait(startSlow+slowTime+waitTime)
                     SFX:play('enemyShot4')
+                    Effect.Larger{kinematicState={pos=copyTable(self.kinematicState.pos),dir=0,speed=0},sprite=BulletSprites.shockwave.red,size=0,growSpeed=0.1,animationFrame=30,spriteTransparency=0.8}
                     local giant=Bullet{highlight=true,kinematicState={pos=copyTable(self.kinematicState.pos),dir=geo:to(self.kinematicState.pos,player.kinematicState.pos)+math.eval(0,0.05),speed=0},sprite=BulletSprites.giant.white,lifeFrame=600,extraUpdate={Action.FadeIn(10,true),Action.ZoomOut(20),function (self)
                         self.kinematicState.speed=self.kinematicState.speed+0.5
                     end}}
