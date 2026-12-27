@@ -714,6 +714,14 @@ return {
                 }
             }
         },
+        ['juzu-luster'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Luster "Brimming Orient"',
+                    zh_cn = '珠光「满溢的光泽」'
+                }
+            }
+        }
     },
     levelData = {
     },

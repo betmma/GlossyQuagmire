@@ -71,7 +71,7 @@ return BossManager.SpellcardPhase{
                     flag=false
                     times=math.min(10,times+2)
                     unitTime=math.floor(math.min(10,60/times))
-                    unitSpeed=3600/unitTime
+                    unitSpeed=DSWITCH{2400,3600}/unitTime
                 end}
                 self.angle=self.angle+math.pi/self.bulletNumber*math.eval(1,0.5)
             end
@@ -81,22 +81,5 @@ return BossManager.SpellcardPhase{
             -- cir.any={times=math.min(10,self.spawnTimes)}
         end},highlight=true}
         spawner:bindState(boss)
-        -- for i=1,6 do
-        --     local angle0=player.kinematicState.pos.x+math.random(0,1)*math.pi
-        --     local n=50
-        --     local posp=copyTable(player.kinematicState.pos)
-        --     local phase=math.eval(0,math.pi)
-        --     local diff=math.randomSign()*math.random(2,4)*math.pi
-        --     for j=1,n do
-        --         local pos,dir=geo:rThetaGo(posp,250,angle0+math.pi*2/n*j*math.mod2Sign(i)*sign)
-        --         -- if player.border:isInside(pos) then
-        --             local heart=Bullet{highlight=true,kinematicState={pos=pos,dir=dir+math.pi,speed=0},sprite=BulletSprites.heart.yellow,lifeFrame=600,extraUpdate=bulletUpdate}
-        --             heart.any={t=math.ceil(120+90*math.sin(phase+diff*j/n))}
-        --             SFX:play('enemyShot')
-        --         -- end
-        --         wait(1)
-        --     end
-        --     wait(300)
-        -- end
     end
 }

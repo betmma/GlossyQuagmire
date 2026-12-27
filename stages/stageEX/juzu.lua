@@ -17,6 +17,9 @@ local boss=BossManager.BossSegment{
     end,
     rounds={
         BossManager.BossRound{phases={
+            require"stages.stageEX.juzuSpells.luster",
+        }},
+        BossManager.BossRound{phases={
             require"stages.stageEX.juzuSpells.extraction",
             require"stages.stageEX.juzuSpells.decomposition",
             require"stages.stageEX.juzuSpells.recursion",
