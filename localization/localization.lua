@@ -694,7 +694,7 @@ return {
             __default__ = {
                 name = {
                     en_us = 'Extraction "Essense of Life"',
-                    zh_cn = '提取「生之精华」'
+                    zh_cn = '提取「命之精华」'
                 }
             }
         },
@@ -714,6 +714,14 @@ return {
                 }
             }
         },
+        ['juzu-nacre'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Nacre "Growing and Hoping"',
+                    zh_cn = '珠母「生之期之」' -- DLW stage 6 theme title reference lol
+                }
+            }
+        },
         ['juzu-luster'] = {
             __default__ = {
                 name = {
@@ -721,7 +729,15 @@ return {
                     zh_cn = '珠光「满溢的光泽」'
                 }
             }
-        }
+        },
+        ['juzu-gem'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Gem "Jewelry and Debris"',
+                    zh_cn = '珠玑「珠玉与瓦砾」'
+                }
+            }
+        },
     },
     levelData = {
     },

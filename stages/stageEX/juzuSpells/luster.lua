@@ -20,15 +20,15 @@ return BossManager.SpellcardPhase{
             if self.frame>60 and self.frame<180 then
                 self.size=self.size-1/120
             end
-            self.kinematicState.speed=self.kinematicState.speed+0.3
+            self.kinematicState.speed=self.kinematicState.speed+self.any.dv
         end}
         local function spawn(sign)
             SFX:play('enemyCharge')
             local x=player.kinematicState.pos.x
             for j=0,280,40 do
-                local n1=math.ceil(j*math.pi*2/40)+6
+                local n1=math.max(math.ceil(j*math.pi*2/40),12)
                 for i=1,n1 do
-                    j=j+math.mod2Sign(math.ceil((i-n1/2)/2))*10
+                    -- j=j+math.mod2Sign(math.ceil((i-n1/2)/2))*10
                     local i2=(i-0.5)/n1-0.5
                     local pos={x=x+i2*math.pi*2,y=j}
                     local waitTime=geo:distance(player.kinematicState.pos,pos)/10
@@ -38,7 +38,7 @@ return BossManager.SpellcardPhase{
                         wait(170)
                         SFX:play('enemyShot2')
                         local r,g,b=math.hsvToRgb(i2,0.6,1)
-                        Bullet{kinematicState={pos=pos,speed=0,dir=geo:to(pos,{x=pos.x+sign*math.mod2Sign(i)*math.pi*3*(1+j/280),y=20})},sprite=BulletSprites.lightRound.white,lifeFrame=720,highlight=true,spriteColor={r,g,b,1},extraUpdate=lightUpdate,size=2}
+                        Bullet{kinematicState={pos=pos,speed=0,dir=math.eval(0,99)},sprite=BulletSprites.lightRound.white,lifeFrame=720,highlight=true,spriteColor={r,g,b,1},extraUpdate=lightUpdate,size=2}.any={dv=0.1}
                     end}
                 end
             end
