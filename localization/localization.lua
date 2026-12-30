@@ -738,6 +738,14 @@ return {
                 }
             }
         },
+        ['juzu-rope'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Rope Sign "Tightened Shimenawa"',
+                    zh_cn = '绳符「绷紧的注连绳」'
+                }
+            }
+        },
     },
     levelData = {
     },
