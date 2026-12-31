@@ -746,6 +746,14 @@ return {
                 }
             }
         },
+        ['juzu-river'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Strand Sign "Blebbing Bouba"',
+                    zh_cn = '串符「起泡的波巴」'
+                }
+            }
+        },
     },
     levelData = {
     },
