@@ -741,16 +741,24 @@ return {
         ['juzu-rope'] = {
             __default__ = {
                 name = {
-                    en_us = 'Rope Sign "Tightened Shimenawa"',
-                    zh_cn = '绳符「绷紧的注连绳」'
+                    en_us = 'Iridescent Skein "Tightened Shimenawa"',
+                    zh_cn = '彩纱「绷紧的注连绳」'
+                }
+            }
+        },
+        ['juzu-graph'] = {
+            __default__ = {
+                name = {
+                    en_us = 'Fire Tree "Slinging Girandole"',
+                    zh_cn = '火树「悬挂的烛台」'
                 }
             }
         },
         ['juzu-river'] = {
             __default__ = {
                 name = {
-                    en_us = 'Strand Sign "Blebbing Bouba"',
-                    zh_cn = '串符「起泡的波巴」'
+                    en_us = 'Turbid Torrent "Blebbing Bouba"',
+                    zh_cn = '浊流「起泡的波巴」'
                 }
             }
         },
